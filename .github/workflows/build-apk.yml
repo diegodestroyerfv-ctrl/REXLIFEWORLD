@@ -1,0 +1,51 @@
+name: Compilar APK Rexlifeworld
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Preparar juego offline y Capacitor
+        run: |
+          mkdir -p www
+          cp index.html www/
+          cp *.js www/
+          npm init -y
+          npm install @capacitor/core@^8.5.1 @capacitor/cli@^8.5.1 @capacitor/android@^8.5.1
+          echo '{"appId":"com.rexlifeworld.game","appName":"Rexlifeworld","webDir":"www"}' > capacitor.config.json
+
+      - name: Generar proyecto Android vertical
+        run: |
+          npx cap add android
+          node -e 'const fs=require("fs"),p="android/app/src/main/AndroidManifest.xml";let x=fs.readFileSync(p,"utf8");if(!x.includes("screenOrientation")){x=x.replace("<activity","<activity android:screenOrientation=\"portrait\"");fs.writeFileSync(p,x);}'
+          npx cap sync android
+
+      - name: Compilar archivo APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Guardar APK listo para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rexlifeworld-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
