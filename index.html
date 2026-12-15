@@ -1,50 +1,144 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
-    <title>REXLIFEWORLD</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-tap-highlight-color: transparent;
-      }
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        background: #060510;
-        overflow: hidden;
-        overscroll-behavior: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        touch-action: none;
-      }
-      canvas {
-        width: 100vw;
-        height: 100vh;
-        max-width: 540px;
-        object-fit: contain;
-        image-rendering: pixelated;
-        image-rendering: crisp-edges;
-        display: block;
-        touch-action: none;
-      }
-    </style>
-  </head>
-  <body>
-    <canvas id="game"></canvas>
-    <script src="data-dinocreeks.js"></script>
-    <script src="art-audio.js"></script>
-    <script src="world-systems.js"></script>
-    <script src="minigames-main.js"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a32"><meta name="description" content="Cuida, alimenta y entrena a tu monstruo en Monsterworld.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css?v=10"><title>Monsterworld</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><div class="eyebrow">TU COMPAÑERO MONSTRUOSO</div><h1><span class="monster-brand">MONSTERWORLD</span></h1></div><button class="icon-btn" id="soundBtn" aria-label="Sonido">♫</button></header>
+<main>
+<section id="homeScreen" class="screen active">
+  <div class="status-row"><span class="pill" id="stagePill">HUEVO MISTERIOSO</span><span class="day" id="ageLabel">DÍA 1</span></div>
+  <div class="pet-scene" id="petScene">
+    <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div>
+    <div class="pet-name" id="petName">¿Quién estará dentro?</div>
+    <div id="petVisual" class="pet-visual"><img src="assets/sprites/mystery-egg.svg" alt="Huevo misterioso"></div>
+    <div id="petMessage" class="speech">¡Un pequeño misterio está por nacer!</div>
+    <div class="touch-hint" id="touchHint">Toca el huevo para darle cariño</div>
+  </div>
+  <div class="level-strip"><div><span class="level-label">NIVEL</span><strong id="levelNumber">1</strong></div><div class="level-xp"><div class="level-xp-head"><b>Experiencia</b><small id="xpDetail">0 / 100 XP</small></div><div class="meter"><i id="xpMiniBar"></i></div></div></div>
+  <div class="evolution-card" id="evolutionCard" hidden><div class="evolution-head"><div><span class="eyebrow">CAMINO EVOLUTIVO</span><h3>Tu Monster</h3></div><span id="rarityPill" class="rarity-pill normal">NORMAL</span></div><p id="evolutionText">Próxima evolución</p><div id="evolutionSteps" class="evolution-steps"></div></div>
+  <div class="stats-grid">
+    <div class="stat"><span>🍖 HAMBRE</span><div class="meter"><i id="hungerBar"></i></div><b id="hungerVal">80%</b></div>
+    <div class="stat"><span>💚 FELICIDAD</span><div class="meter"><i id="happyBar"></i></div><b id="happyVal">80%</b></div>
+    <div class="stat"><span>⚡ ENERGÍA</span><div class="meter"><i id="energyBar"></i></div><b id="energyVal">90%</b></div>
+    <div class="stat"><span>⭐ EXPERIENCIA</span><div class="meter"><i id="xpBar"></i></div><b id="xpVal">0%</b></div>
+  </div>
+  <div class="quick-actions"><button class="action primary" data-tab="feed">🍗 Alimentar</button><button class="action" data-tab="pet">♡ Acariciar</button><button class="action" data-tab="train">🎯 Entrenar</button></div>
+  <div class="tip-card"><span>💡</span><p id="dailyTip">Cada caricia hace que tu pequeño se sienta acompañado.</p></div>
+</section>
+
+<section id="feedScreen" class="screen">
+  <div class="section-head"><button class="back-btn" data-tab="home">←</button><div><div class="eyebrow">HORA DE COMER</div><h2>Alimentación</h2></div></div>
+  <p class="muted">Arrastra un alimento hasta la boca de tu monstruo.</p>
+  <div class="feed-stage">
+    <div id="feedPet" class="feed-pet"><img src="assets/sprites/mystery-egg.svg" alt=""></div>
+    <div class="mouth-target" id="mouthTarget">BOCA</div>
+    <div id="feedReaction" class="reaction">¡Ñam!</div>
+  </div>
+  <div class="food-tray">
+    <div class="food-card"><div class="food-emoji" draggable="false" data-food="bear">🍗</div><b>Muslo de dragón</b><small>Comida especial · +35 hambre</small><button class="small-btn" data-eat="bear">Dar alimento</button></div>
+    <div class="food-card"><div class="food-emoji" draggable="false" data-food="kibble">🟤</div><b>Croquetas monstruosas</b><small>Comida diaria · +18 hambre</small><button class="small-btn" data-eat="kibble">Dar alimento</button></div>
+  </div>
+  <div class="drag-note">También puedes arrastrar el alimento directamente hacia la boca.</div>
+</section>
+
+<section id="petScreen" class="screen">
+  <div class="section-head"><button class="back-btn" data-tab="home">←</button><div><div class="eyebrow">UN POQUITO DE CARIÑO</div><h2>Acariciar</h2></div></div>
+  <p class="muted">Desliza tu dedo por las distintas partes de tu mascota.</p>
+  <div class="petting-stage">
+    <div id="pettingVisual" class="petting-visual"></div>
+    <button class="pet-zone head-zone" data-part="cabeza">CABEZA</button>
+    <button class="pet-zone back-zone" data-part="espalda">ESPALDA</button>
+    <button class="pet-zone neck-zone" data-part="cuello">CUELLO</button>
+    <button class="pet-zone belly-zone" data-part="barriga">BARRIGA</button>
+    <div class="petting-heart" id="petHeart">♥</div>
+  </div>
+  <div class="reaction-card" id="petReaction">Tu monstruo espera una caricia.</div>
+  <div class="care-note">Mantén el contacto y desliza suavemente. ¡Cada zona tiene una reacción!</div>
+</section>
+
+<section id="trainScreen" class="screen">
+  <div class="section-head"><button class="back-btn" data-tab="home">←</button><div><div class="eyebrow">PON A PRUEBA TUS REFLEJOS</div><h2>Entrenamiento</h2></div></div>
+  <p class="muted">Toca el objetivo brillante exactamente donde aparece.</p>
+  <div class="training-card">
+    <div class="training-top"><span id="trainingLevel">ENTRENAMIENTO DE REFLEJOS</span><span id="trainingScore">0 / 5</span></div>
+    <div id="trainingArena" class="training-arena"><div class="arena-dino" id="arenaDino">👾</div><div class="arena-instruction" id="arenaInstruction">¡Prepárate para entrenar!</div><button id="startTraining" class="action primary">Comenzar entrenamiento</button></div>
+    <div class="training-footer"><span>⭐ + experiencia</span><span>⚡ Consume energía</span></div>
+  </div>
+  <div class="training-tip">Consejo: espera a que aparezca la estrella y tócala sin salirte del objetivo.</div>
+</section>
+
+<section id="arcadeScreen" class="screen">
+  <div class="arcade-header"><div><div class="eyebrow">RETOS, PREMIOS Y DIVERSIÓN</div><h2 id="arcadeTitle">MONSTER ARCADE</h2></div><div class="arcade-wallet" id="arcadeWallet">0 ✦</div></div>
+  <section class="arcade-panel" data-arcade-panel="menu">
+    <div class="arcade-hero"><div class="arcade-hero-copy"><span class="arcade-kicker">¡ENTRA A JUGAR!</span><h3>La diversión<br><em>fantástica</em></h3><p>Juega, gana experiencia y consigue meteoritos para tu Monster.</p></div><div class="arcade-hero-pet">👾<span>✦</span></div></div>
+    <div class="arcade-game-grid">
+      <button class="arcade-game-card cards-game arcade-open" data-open-arcade="cards"><span class="arcade-game-icon">🂡</span><span class="arcade-game-tag">DUELO DE CARTAS</span><b>MONSTER 21</b><small>Vence al rival IA sin pasarte de 21.</small><span class="arcade-play">JUGAR　➜</span></button>
+      <button class="arcade-game-card meteor-game arcade-open" data-open-arcade="runner"><span class="arcade-game-icon">☄️</span><span class="arcade-game-tag">REFLEJOS</span><b>CARRERA DEL METEORITO</b><small>Esquiva rocas y recoge meteoritos.</small><span class="arcade-play">JUGAR　➜</span></button>
+      <button class="arcade-game-card memory-game arcade-open" data-open-arcade="memory"><span class="arcade-game-icon">🎯</span><span class="arcade-game-tag">PRECISIÓN Y MEMORIA</span><b>ENTRENAMIENTO RELÁMPAGO</b><small>Memoriza y toca las zonas exactas.</small><span class="arcade-play">JUGAR　➜</span></button>
+    </div>
+    <div class="arcade-records"><div><span>🏆</span><b>RETOS DE HOY</b><small>Completa partidas para ganar premios.</small></div><div><strong id="arcadeRecordWins">0</strong><small>victorias en MONSTER 21</small></div></div>
+  </section>
+
+  <section class="arcade-panel" data-arcade-panel="cards" hidden>
+    <button class="arcade-back">← VOLVER A MONSTER ARCADE</button>
+    <div class="mini-game-banner cards-banner"><div><span class="arcade-kicker">DUELO CONTRA LA IA</span><h3>MONSTER <em>21</em></h3><p>Acércate a 21 sin pasarte. El rival se planta en 17.</p></div><div class="banner-stamp">21</div></div>
+    <div class="blackjack-table">
+      <div class="card-player-label"><span>👾 RIVAL MONSTRUO</span><b id="dealerPoints">¿?</b></div>
+      <div class="playing-hand" id="dealerCards"></div>
+      <div class="table-divider"><span>✦</span> TU TURNO <span>✦</span></div>
+      <div class="playing-hand" id="playerCards"></div>
+      <div class="card-player-label"><span>⭐ TÚ Y TU MONSTRUO</span><b id="playerPoints">0</b></div>
+    </div>
+    <div class="arcade-status" id="blackjackStatus">Pulsa «Nueva ronda» para repartir las cartas.</div>
+    <div class="arcade-action-row"><button class="arcade-button secondary" id="hitCard" disabled>➕ PEDIR CARTA</button><button class="arcade-button gold" id="standCards" disabled>✋ PLANTARME</button></div>
+    <button class="arcade-button full" id="newBlackjack">🃏 NUEVA RONDA</button>
+    <p class="arcade-reward" id="blackjackReward">Victoria: +16 XP y +6 meteoritos · Empate: +7 XP y +2 meteoritos.</p>
+  </section>
+
+  <section class="arcade-panel" data-arcade-panel="runner" hidden>
+    <button class="arcade-back">← VOLVER A MONSTER ARCADE</button>
+    <div class="mini-game-banner meteor-banner"><div><span class="arcade-kicker">CARRERA MONSTRUOSA</span><h3>CARRERA DEL<br><em>METEORITO</em></h3><p>¡Muévete entre tres carriles y evita los obstáculos!</p></div><div class="banner-stamp">☄</div></div>
+    <div class="runner-hud"><span>TRAMO <b id="runnerStep">0 / 12</b></span><span>VIDAS <b id="runnerLives">❤️❤️❤️</b></span><span>BOTÍN <b id="runnerScore">0 ✦</b></span></div>
+    <div class="runner-track"><div class="runner-sky">✦　　☄　　　 ✧　　✦</div><div class="runner-lanes"><button class="runner-lane" aria-label="Carril izquierdo"><span class="lane-mark">·</span></button><button class="runner-lane chosen" aria-label="Carril central"><span class="lane-mark">·</span></button><button class="runner-lane" aria-label="Carril derecho"><span class="lane-mark">·</span></button></div><div class="runner-ground">▰ ▰ ▰ ▰ ▰ ▰ ▰ ▰</div></div>
+    <div class="arcade-status" id="runnerMessage">Pulsa empezar y toca el carril al que quieres moverte.</div>
+    <button class="arcade-button full" id="runnerStart">🏁 EMPEZAR CARRERA</button>
+    <p class="arcade-reward">Llega al tramo 12 para conseguir una bonificación de meteoritos. Tienes 3 vidas.</p>
+  </section>
+
+  <section class="arcade-panel" data-arcade-panel="memory" hidden>
+    <button class="arcade-back">← VOLVER A MONSTER ARCADE</button>
+    <div class="mini-game-banner memory-banner"><div><span class="arcade-kicker">PRUEBA DE REFLEJOS</span><h3>ENTRENAMIENTO<br><em>RELÁMPAGO</em></h3><p>Observa las luces y repite la secuencia en el mismo orden.</p></div><div class="banner-stamp">⚡</div></div>
+    <div class="memory-hud"><span id="memoryRound">RONDA 1 · 4 TOQUES</span><span>3 RONDAS</span></div>
+    <div class="memory-grid"><button class="memory-cell" aria-label="Objetivo 1" disabled></button><button class="memory-cell" aria-label="Objetivo 2" disabled></button><button class="memory-cell" aria-label="Objetivo 3" disabled></button><button class="memory-cell" aria-label="Objetivo 4" disabled></button><button class="memory-cell" aria-label="Objetivo 5" disabled></button><button class="memory-cell" aria-label="Objetivo 6" disabled></button><button class="memory-cell" aria-label="Objetivo 7" disabled></button><button class="memory-cell" aria-label="Objetivo 8" disabled></button><button class="memory-cell" aria-label="Objetivo 9" disabled></button></div>
+    <div class="arcade-status" id="memoryMessage">Pulsa comenzar y observa atentamente el patrón.</div>
+    <button class="arcade-button full" id="memoryStart">⚡ COMENZAR PRUEBA</button>
+    <p class="arcade-reward" id="memoryReward">Completa las 3 rondas para ganar +28 XP y +7 meteoritos.</p>
+  </section>
+</section>
+
+<section id="statsScreen" class="screen">
+  <div class="section-head"><button class="back-btn" data-tab="home">←</button><div><div class="eyebrow">FICHA DE TU COMPAÑERO</div><h2>Mi monstruo</h2></div></div>
+  <div class="profile-card"><div class="profile-avatar" id="profileAvatar">🥚</div><div><h3 id="profileName">Huevo misterioso</h3><p id="profileSpecies">Aún no ha nacido</p></div></div>
+  <div class="profile-stats" id="profileStats"></div>
+  <button id="resetGame" class="reset-btn">Reiniciar partida</button>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-item selected" data-tab="home"><span>⌂</span>Inicio</button>
+<button class="nav-item" data-tab="feed"><span>🍗</span>Comida</button>
+<button class="nav-item" data-tab="pet"><span>♡</span>Cariño</button>
+<button class="nav-item" data-tab="train"><span>🎯</span>Entrenar</button>
+<button class="nav-item" data-tab="stats"><span>★</span>Ficha</button>
+<button class="nav-item arcade-nav" id="arcadeNav" data-tab="arcade"><span>🎮</span>Arcade</button>
+</nav>
+</div>
+<div id="toast" class="toast"></div>
+<script src="game.js?v=10"></script>
+<script src="arcade.js?v=7"></script>
+<script src="enhancements.js?v=7"></script>
+</body></html>

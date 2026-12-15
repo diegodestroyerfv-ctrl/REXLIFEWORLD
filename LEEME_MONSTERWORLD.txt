@@ -1,0 +1,15 @@
+MONSTERWORLD 1.0 — ACTUALIZACIÓN DE IDENTIDAD Y CRIATURAS
+
+Archivos incluidos para reemplazar en la raíz del repositorio:
+- index.html
+- game.js
+- style.css
+
+Los 60 sprites de 20 monstruos (3 etapas por especie) están integrados dentro de game.js; no necesitas subir carpetas de imágenes.
+
+IMPORTANTE:
+- Conserva arcade.js, enhancements.js, manifest.json y service-worker.js existentes.
+- La clave localStorage dinoTamagotchiSave se conserva para intentar mantener tu partida.
+- Las mascotas dinosaurio existentes se convierten a una especie Monster equivalente conservando nivel, XP, hambre, energía y demás estadísticas.
+- Este paquete retematiza el juego principal; los archivos arcade.js/enhancements.js no se han recibido para inspección, así que pueden conservar textos antiguos hasta una actualización posterior.
+- Haz una copia ZIP del repositorio antes de reemplazar.
