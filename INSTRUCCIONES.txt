@@ -1,0 +1,20 @@
+ACTUALIZACIÓN DE AERUDRAMON PARA MONSTERWORLD
+
+Este paquete contiene el game.js actualizado para utilizar las tres imágenes PNG que ya subiste a la raíz del repositorio:
+- aerudramon-bebe.png
+- aerudramonix.png
+- aerudramonex.png
+
+IMPORTANTE: no vuelvas a subir las imágenes. Ya están en GitHub.
+
+PASOS:
+1. Descomprime este ZIP.
+2. En GitHub, abre el repositorio y pulsa Add file > Upload files.
+3. Selecciona el game.js de este paquete.
+4. Comprueba que el destino sea la raíz del repositorio y que se llame exactamente game.js.
+5. Si GitHub pregunta si deseas reemplazar el archivo existente, confirma el reemplazo.
+6. Pulsa Commit changes.
+
+No reemplaces index.html ni service-worker.js. Esta actualización solo cambia game.js.
+
+El cambio hace que Aerudramon use las imágenes PNG que ya están subidas y muestra los nombres Aerudramon, Aerudramonix y Aerudramonex en sus etapas.
