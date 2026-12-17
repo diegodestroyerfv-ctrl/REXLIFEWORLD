@@ -1,0 +1,18 @@
+MONSTERWORLD — ACTUALIZACIÓN DE CACHÉ v13
+
+Reemplaza solamente estos dos archivos en la raíz del repositorio:
+- index.html
+- service-worker.js
+
+Pasos desde Android:
+1. Descarga y descomprime este ZIP.
+2. En GitHub abre el repositorio REXLIFEWORLD.
+3. Entra a index.html, pulsa el lápiz, selecciona todo y pega el contenido del nuevo index.html. Guarda con Commit changes.
+4. Repite lo mismo con service-worker.js.
+5. Espera que GitHub Actions / Pages termine la publicación.
+6. Abre Monsterworld en una pestaña privada y recarga.
+
+No borres los datos del navegador ni reinicies la partida.
+No reemplaces game.js ni las imágenes PNG en esta actualización.
+
+Esta actualización cambia la referencia de game.js?v=12 a game.js?v=13 y el nombre de caché monsterworld-v12 a monsterworld-v13 para forzar al navegador a descargar la versión nueva.
