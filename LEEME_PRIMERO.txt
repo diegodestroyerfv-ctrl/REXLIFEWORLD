@@ -1,0 +1,14 @@
+MONSTERWORLD – ACTUALIZACIÓN AERUDRAMON (SIN SUBIR CARPETAS)
+
+Este paquete contiene SOLO tres archivos para reemplazar en la raíz del repositorio:
+- game.js
+- index.html
+- service-worker.js
+
+Los tres sprites SVG de Aerudramon están incrustados dentro de game.js. NO necesitas crear ni subir assets/sprites.
+
+En GitHub desde Android: abre cada archivo existente en el repositorio, pulsa el lápiz Edit, selecciona todo el contenido, pega el contenido del archivo correspondiente de este paquete y guarda con Commit changes. Hazlo uno por uno.
+
+No reemplaces todo el repositorio ni borres otros archivos. Haz una copia ZIP del repositorio antes de empezar.
+
+Después de guardar los tres archivos, espera a que Actions / Pages termine y recarga la web. Si sigue apareciendo la versión anterior, cierra la pestaña y abre el sitio de nuevo o borra los datos de sitio/caché del navegador.
