@@ -1,0 +1,12 @@
+{
+  "name": "Monsterworld - Tu compañero monstruoso",
+  "short_name": "Monsterworld",
+  "description": "Cuida, alimenta, entrena y juega con tu monstruo.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1428",
+  "theme_color": "#101a32",
+  "icons": []
+}

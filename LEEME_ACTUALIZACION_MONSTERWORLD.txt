@@ -1,0 +1,35 @@
+MONSTERWORLD - ACTUALIZACION COMPLETA
+
+Esta actualización corrige el empaquetado del APK y agrega un hábitat natural interactivo.
+
+ARCHIVOS QUE DEBES SUBIR/REEMPLAZAR EN LA RAIZ DE TU REPOSITORIO:
+- index.html
+- style.css
+- game.js
+- arcade.js (nuevo)
+- enhancements.js (nuevo)
+- service-worker.js
+- manifest.json (nuevo)
+- aerudramon-bebe.png
+- aerudramonix.png
+- aerudramonex.png
+
+TAMBIEN REEMPLAZA EL WORKFLOW:
+- .github/workflows/build-apk.yml
+
+IMPORTANTE:
+1. No borres los otros archivos de tu repositorio.
+2. Mantén las tres imágenes PNG de Aerudramon en la raíz, al mismo nivel que index.html.
+3. El workflow actualizado copia style.css, scripts, manifest.json y las imágenes a www antes de compilar. Esto corrige el APK que antes aparecía sin diseño.
+4. arcade.js conecta los tres minijuegos que ya aparecen en la pantalla Arcade: Monster 21, Carrera del Meteorito y Entrenamiento Relámpago.
+5. enhancements.js añade las interacciones del hábitat. El paisaje está dibujado con CSS y carga la misma mascota/etapa que el juego principal.
+6. La partida existente sigue usando la misma clave de guardado local (dinoTamagotchiSave); no borres los datos del navegador ni desinstales la versión anterior si quieres conservar esa partida.
+
+PARA SUBIR DESDE ANDROID:
+- Descomprime este ZIP.
+- En GitHub, abre el repositorio y usa Add file > Upload files.
+- Selecciona los archivos de la raíz indicados arriba y confirma Commit changes.
+- Para el workflow, abre .github/workflows/build-apk.yml en GitHub, pulsa el lápiz, reemplaza su contenido por el archivo de la misma ruta del ZIP y guarda.
+- Espera a que Actions termine. Descarga el artefacto Monsterworld-APK.
+
+La comprobación realizada aquí fue de estructura, referencias de archivos y sintaxis JavaScript. La compilación final y la prueba táctil deben confirmarse en GitHub Actions y en tu dispositivo.
