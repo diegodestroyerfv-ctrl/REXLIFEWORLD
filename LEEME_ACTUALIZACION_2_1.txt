@@ -1,0 +1,57 @@
+MONSTERWORLD 2.1 - ACTUALIZACIÓN GRANDE
+
+Esta versión conserva el juego Monsterworld que ya tenías y añade/mejora:
+- Portal Gacha: cuesta 20 monedas meteorito por intento; 70% Normal, 20% Raro y 10% Épico.
+- Colección: muestra los monstruos descubiertos y permite elegir cuál será tu compañero activo.
+- Duplicados del Gacha: se convierten en 5 monedas meteorito.
+- Monedas meteorito compartidas entre Gacha, tienda, entrenamiento y Arcade.
+- Comida limitada: muslo de dragón y galletas monstruosas; se compran en la tienda y se gastan al alimentar.
+- Entrenamiento de tablero estilo Monster Adventure: dado, casillas, experiencia, energía y meteoritos.
+- Arcade con entrada de 5 meteoritos por partida y premios por ganar.
+- Hábitat panorámico, con monstruo más pequeño, cuatro apariencias estacionales y ciclo día/noche basado en la fecha y hora del dispositivo.
+- Icono nuevo de Monsterworld para la aplicación Android.
+- Empaquetado APK que copia todos los recursos web y genera los iconos nativos Android.
+
+IMPORTANTE SOBRE ARCHIVOS Y CARPETAS
+Los recursos nuevos que necesita la página están en la RAÍZ del repositorio (al mismo nivel que index.html). No necesitas subir una carpeta assets para que funcionen la página, el Gacha, la comida o el icono web.
+
+ARCHIVOS PARA REEMPLAZAR O AGREGAR EN LA RAÍZ:
+- index.html
+- style.css
+- game.js
+- monsterworld-update.js
+- arcade.js
+- monopoly-training.js (nuevo)
+- service-worker.js
+- manifest.json
+- mystery-egg.svg (nuevo)
+- meteor-coin.svg (nuevo)
+- dragon-drumstick.svg (nuevo)
+- monster-cookies.svg (nuevo)
+- monsterworld-icon-192.png (nuevo)
+- monsterworld-icon-512.png (nuevo)
+- monsterworld-app-icon.png (nuevo)
+- monsterworld-splash.png (nuevo)
+
+También conserva los archivos PNG de Aerudramon que ya tenías:
+- aerudramon-bebe.png
+- aerudramonix.png
+- aerudramonex.png
+
+WORKFLOW DEL APK
+Reemplaza también .github/workflows/build-apk.yml con el archivo actualizado del ZIP. Como GitHub móvil a veces no permite subir carpetas, abre el archivo existente en GitHub, pulsa el lápiz, reemplaza todo su contenido y guarda el cambio.
+
+PASOS DESDE ANDROID
+1. Descomprime este ZIP en el teléfono.
+2. En GitHub abre el repositorio REXLIFEWORLD y entra en Code.
+3. Pulsa Add file > Upload files.
+4. Selecciona los archivos indicados de la raíz (puedes seleccionar varios a la vez). No intentes subir la carpeta assets.
+5. Confirma Commit changes.
+6. Abre .github/workflows/build-apk.yml en el repositorio y reemplaza su contenido por el del ZIP; guarda con Commit changes.
+7. En Actions espera a que "Compilar APK Monsterworld" termine en verde.
+8. Abre esa ejecución y descarga el artefacto Monsterworld-APK.
+
+NOTAS
+- La cartera nueva se guarda en localStorage y migra el saldo de la economía anterior cuando existe.
+- La partida principal conserva la clave dinoTamagotchiSave.
+- La compilación y la prueba en el teléfono deben confirmarse en GitHub Actions y en el dispositivo. La revisión local de esta entrega incluye sintaxis JavaScript y referencias estáticas, pero no una compilación Android remota.
