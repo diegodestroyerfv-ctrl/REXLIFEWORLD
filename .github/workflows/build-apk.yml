@@ -1,4 +1,5 @@
-name: Compilar APK Rexlifeworld
+
+name: Compilar APK Monsterworld
 
 on:
   push:
@@ -20,32 +21,33 @@ jobs:
       - name: Instalar Java 21
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '21'
 
-      - name: Preparar juego offline y Capacitor
+      - name: Preparar archivos web y Capacitor
         run: |
           mkdir -p www
-          cp index.html www/
-          cp *.js www/
+          cp index.html style.css game.js arcade.js enhancements.js service-worker.js manifest.json www/
+          cp ./*.js www/
+          cp ./*.png www/ 2>/dev/null || true
+          cp ./*.jpg www/ 2>/dev/null || true
           npm init -y
           npm install @capacitor/core@^8.5.1 @capacitor/cli@^8.5.1 @capacitor/android@^8.5.1
-          echo '{"appId":"com.rexlifeworld.game","appName":"Rexlifeworld","webDir":"www"}' > capacitor.config.json
+          printf '{"appId":"com.monsterworld.game","appName":"Monsterworld","webDir":"www","server":{"androidScheme":"https"}}' > capacitor.config.json
 
-      - name: Generar proyecto Android vertical
+      - name: Crear proyecto Android
         run: |
           npx cap add android
-          node -e 'const fs=require("fs"),p="android/app/src/main/AndroidManifest.xml";let x=fs.readFileSync(p,"utf8");if(!x.includes("screenOrientation")){x=x.replace("<activity","<activity android:screenOrientation=\"portrait\"");fs.writeFileSync(p,x);}'
           npx cap sync android
 
-      - name: Compilar archivo APK
+      - name: Compilar APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Guardar APK listo para descargar
+      - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Rexlifeworld-APK
+          name: Monsterworld-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
