@@ -1,0 +1,27 @@
+MONSTERWORLD 2.2 — PULIDO VISUAL Y MOVIMIENTO
+
+Esta actualización conserva el juego y sus sistemas actuales. Añade un acabado visual más cuidado para móvil, transiciones, movimiento ambiental del hábitat, destellos al tocar, brillo animado en el banner del Gacha, botones con respuesta visual y una barra inferior desplazable para que todos los apartados se puedan usar cómodamente en pantallas pequeñas.
+
+ARCHIVOS MODIFICADOS:
+- style.css
+- enhancements.js
+- index.html
+- game.js
+- service-worker.js
+
+NO SE CAMBIARON las reglas de gacha, los precios, las recompensas del Arcade, la colección ni el guardado de la partida.
+
+PARA INSTALAR DESDE ANDROID:
+1. Descarga y descomprime este ZIP.
+2. En tu repositorio de GitHub, abre Add file > Upload files.
+3. Sube y reemplaza los cinco archivos modificados de la raíz: style.css, enhancements.js, index.html, game.js y service-worker.js.
+4. Confirma con Commit changes.
+5. Espera a que las ejecuciones de GitHub Actions terminen en verde.
+6. Abre la página del juego y actualízala. El caché se renovó a la versión 22.
+
+No borres otros archivos del repositorio. No es necesario subir carpetas nuevas para esta actualización.
+
+COMPROBACIONES LOCALES:
+- Sintaxis JavaScript revisada con Node.js.
+- Referencias locales de scripts, imágenes, iconos y hojas de estilo verificadas.
+- El APK final debe compilarse en GitHub Actions y probarse en el dispositivo Android.
