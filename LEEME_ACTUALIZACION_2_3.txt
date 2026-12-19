@@ -1,0 +1,24 @@
+MONSTERWORLD 2.3 — AJUSTE DE CACHÉ
+
+Esta actualización conserva los sistemas y el diseño de Monsterworld 2.2.
+Se corrigió la versión de caché para que el navegador y el APK carguen la misma
+hoja de estilos y los mismos scripts de la versión actual.
+
+Cambios:
+- index.html: style.css y scripts usan versión 23.
+- service-worker.js: caché renovada a monsterworld-v23 y recursos con ?v=23.
+- game.js: registro del service worker actualizado a v23.
+
+No se modificaron las reglas del Gacha, colección, tienda, comida, entrenamiento,
+Arcade, hábitat, recompensas ni datos guardados.
+
+Para GitHub:
+1. Descomprime el ZIP.
+2. Sube y reemplaza index.html, game.js y service-worker.js en la raíz.
+3. Confirma con Commit changes.
+4. Espera a que GitHub Actions termine en verde.
+5. Descarga el nuevo artefacto Monsterworld-APK.
+
+El resto de archivos del repositorio se conserva. No es necesario subir carpetas
+adicionales; los sprites de las criaturas están integrados en game.js y los
+recursos de comida/moneda están en SVG en la raíz.
