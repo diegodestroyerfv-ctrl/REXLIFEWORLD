@@ -30,6 +30,7 @@ jobs:
           cp ./*.js www/
           cp ./*.png www/ 2>/dev/null || true
           cp ./*.svg www/ 2>/dev/null || true
+          cp ./*.gif www/ 2>/dev/null || true
           cp monsterworld-app-icon.png assets/icon-only.png
           cp monsterworld-splash.png assets/splash.png
           npm init -y
