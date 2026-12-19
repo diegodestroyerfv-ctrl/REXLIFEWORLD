@@ -270,3 +270,56 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 50% -8%,#
 .mw-loading-caption{font-size:11px;font-weight:800;color:#f2e8ff;letter-spacing:.04em}
 @keyframes mwLoadingProgress{0%{width:8%}45%{width:67%}100%{width:100%}}
 @media(prefers-reduced-motion:reduce){.mw-loading-art{animation:none}.mw-loading-track span{animation-duration:.01ms}}
+
+/* MONSTERWORLD 2.5 — identidad tipográfica Monster Cartoon Pixel Retro */
+:root{
+  --mw-ink:#21142f;--mw-purple:#a855f7;--mw-cyan:#39d9f4;--mw-orange:#ff9f35;
+  --mw-green:#70df65;--mw-yellow:#ffe06a;--mw-pink:#ff648b;
+  --mw-pixel-font:'Pixelify Sans','Trebuchet MS',system-ui,sans-serif;
+}
+/* Tipografía uniforme: caricaturesca, gruesa y legible en Android. */
+body,button,input,textarea,select,.screen,.app-shell{font-family:var(--mw-pixel-font)}
+body{letter-spacing:.01em}
+.topbar h1,.monster-brand,.section-head h2,.arcade-header h2,.mw-loading-title,
+.evolution-head h3,.monopoly-center b,.arcade-game-card b,.gacha-title,
+.collection-title,.shop-title{
+  font-family:var(--mw-pixel-font);font-weight:1000;letter-spacing:.035em;
+  -webkit-text-stroke:.35px currentColor;text-shadow:2px 2px 0 #21142f,4px 4px 0 #080d1b;
+}
+.topbar h1,.monster-brand{color:#fff;text-shadow:2px 2px 0 #39205c,4px 4px 0 #11152b,0 0 13px #bd79ff88}
+.section-head h2,.arcade-header h2{color:#fff;text-shadow:2px 2px 0 #30204d,4px 4px 0 #10182b}
+.eyebrow,.pill,.day,.level-label,.stat span,.monopoly-top,.monopoly-space b,
+.arcade-game-tag,.arcade-play,.small-btn,.action,.nav-item,.touch-hint,
+.mw-loading-kicker,.mw-loading-caption{
+  font-family:var(--mw-pixel-font);font-weight:900;letter-spacing:.045em;
+}
+/* Contornos tipo sprite/cartoon en títulos y etiquetas importantes. */
+.eyebrow{color:#d9b6ff;text-shadow:1px 1px 0 #24143b}
+.pill,.day,.rarity-pill{border:2px solid #ffffff55;box-shadow:2px 3px 0 #101326,inset 0 1px 0 #ffffff44;font-weight:900}
+.stat,.tip-card,.evolution-card,.food-card,.collection-card,.shop-card,.arcade-game-card,.monopoly-panel{
+  border:2px solid #ffffff24;border-radius:16px;
+}
+.stat span,.level-label{color:#e7d9ff;text-shadow:1px 1px 0 #17152b}
+button,.action,.small-btn,.nav-item,.arcade-game-card{ -webkit-tap-highlight-color:transparent }
+.action,.small-btn,.arcade-play,.gacha-draw,.shop-buy{
+  border:2px solid #fff4c8;border-radius:12px;font-weight:1000;
+  text-shadow:1px 2px 0 #74462c,2px 3px 0 #25172b;
+  box-shadow:0 4px 0 #3a2849,0 7px 14px #05091455;
+}
+.action:active,.small-btn:active,.arcade-game-card:active,.nav-item:active{transform:translateY(2px) scale(.97)}
+.nav-item{font-weight:900;text-shadow:1px 1px 0 #101326}
+.nav-item.selected{border:1px solid #ffe28a88;box-shadow:inset 0 -3px 0 #ffd66b,0 0 12px #ffd66b22}
+.pet-name,.speech,.reaction,.reaction-card,.monopoly-status,.muted,.tip-card p,
+.food-card small,.arcade-game-card small,.care-note,.drag-note{
+  font-family:var(--mw-pixel-font);font-weight:650;line-height:1.45;letter-spacing:0;
+}
+.pet-name{color:#fff;text-shadow:2px 2px 0 #31204e,3px 3px 0 #0c1827}
+.mw-loading-title{font-size:clamp(25px,8vw,42px);letter-spacing:.04em;color:#fff;text-shadow:2px 2px 0 #512276,4px 4px 0 #17112c,0 0 16px #bd50ff}
+.mw-loading-kicker{font-size:clamp(8px,2.4vw,12px);letter-spacing:.13em}
+/* Microdetalle pixel: sombras escalonadas, no desenfoque excesivo. */
+.level-strip,.stats-grid .stat,.quick-actions .action,.bottom-nav{image-rendering:pixelated}
+@media(max-width:420px){
+  .topbar h1{font-size:clamp(18px,5.6vw,24px)}
+  .section-head h2,.arcade-header h2{font-size:clamp(20px,6vw,27px)}
+  .action,.small-btn,.nav-item{font-size:12px}
+}

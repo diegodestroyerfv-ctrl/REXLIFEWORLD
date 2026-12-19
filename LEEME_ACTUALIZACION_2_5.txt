@@ -1,0 +1,9 @@
+MONSTERWORLD 2.5 — IDENTIDAD TIPOGRÁFICA MONSTER CARTOON PIXEL
+
+Se aplicó una identidad tipográfica retro-cartoon uniforme a los textos de la interfaz: títulos gruesos, sombras escalonadas, contornos, etiquetas más expresivas y botones con aspecto de videojuego clásico. Se ajustaron tamaños para pantallas Android y se mantuvo la jerarquía de lectura.
+
+ARCHIVOS MODIFICADOS: index.html, style.css, game.js y service-worker.js.
+
+NOTA DE FUENTE: el estilo utiliza una pila tipográfica local con Pixelify Sans como primera opción y alternativas del sistema. No se requiere Internet ni descargar fuentes externas para que el juego funcione; si Pixelify Sans no está instalada, se usa una alternativa compatible. Los efectos pixel-retro se aplican mediante CSS.
+
+INSTALACIÓN: reemplaza los cuatro archivos de la raíz del repositorio por los incluidos en este ZIP. No borres los demás archivos. Haz Commit changes y espera a que GitHub Pages y la compilación APK terminen en verde.
