@@ -1,0 +1,26 @@
+MONSTERWORLD 2.4 — PANTALLA DE CARGA ANIMADA
+
+Se integró la pantalla de carga de Monsterworld con el arte animado de rayos morados.
+
+CAMBIOS:
+- Nueva imagen animada monsterworld-loading.gif.
+- Nueva lógica loading-screen.js: muestra la pantalla al iniciar, espera a que cargue la aplicación y luego desaparece suavemente. Incluye un límite de seguridad para no dejar la pantalla bloqueada.
+- style.css: diseño adaptable a móvil y pantalla completa.
+- index.html: integra la pantalla de carga.
+- service-worker.js: actualiza la caché a v24 y guarda el GIF para uso sin conexión.
+- game.js: registra la nueva versión del service worker.
+- .github/workflows/build-apk.yml: copia el GIF y el controlador al APK.
+
+INSTALACIÓN EN GITHUB DESDE ANDROID:
+1. Descomprime el ZIP.
+2. En el repositorio REXLIFEWORLD, abre Add file > Upload files.
+3. Sube y reemplaza los archivos de la raíz que vienen en este paquete. También sube el archivo nuevo monsterworld-loading.gif y loading-screen.js.
+4. Reemplaza .github/workflows/build-apk.yml con el del ZIP, conservando la ruta .github/workflows/.
+5. Pulsa Commit changes.
+6. En Actions, espera a que "Compilar APK Monsterworld" y "pages build and deployment" terminen en verde.
+7. Descarga el artefacto Monsterworld-APK para instalar la versión nueva.
+
+IMPORTANTE:
+- No borres archivos del repositorio.
+- El ZIP contiene el proyecto completo, no solo los archivos nuevos.
+- La pantalla de carga es temporal; no reemplaza ni altera la partida guardada, el gacha, la colección ni los minijuegos.
