@@ -1,0 +1,20 @@
+MONSTERWORLD 2.6 — PAQUETE PLANO PARA GITHUB (SIN SUBIR CARPETAS)
+
+Este paquete está preparado para tu método de subir archivos individuales desde Android. No tienes que crear ni subir ninguna carpeta.
+
+ARCHIVOS INCLUIDOS (todos van en la raíz del repositorio):
+- game.js: contiene los 60 SVG de monstruos incrustados dentro del propio JavaScript.
+- service-worker.js: caché v27 sin rutas a assets/monsters.
+- index.html: referencias de versión actualizadas.
+
+PASOS:
+1. Descomprime este ZIP en tu Android.
+2. En GitHub abre la página principal de tu repositorio (la raíz, donde está index.html).
+3. Usa Add file > Upload files y selecciona SOLO game.js, service-worker.js e index.html.
+4. Confirma que GitHub indique que reemplazará los archivos existentes.
+5. Pulsa Commit changes.
+6. Espera a que Pages/Actions terminen.
+
+NO subas el archivo LEEME como parte del juego; es solo esta guía. No borres ni reemplaces otras carpetas. Conserva .github/workflows y todos los archivos actuales. No borres los datos guardados/localStorage.
+
+IMPORTANTE: Los 60 sprites se conservan como estaban en el proyecto 2.6 y ahora están incrustados en game.js para evitar subir la carpeta assets/monsters. Este paquete NO contiene los nuevos rediseños artísticos conceptuales; solo resuelve la integración de los sprites existentes sin carpetas.
