@@ -1,0 +1,17 @@
+MONSTERWORLD — SOLO AERUDRAMON
+
+Esta versión deja únicamente a Aerudramon en el juego.
+- Se conserva el huevo inicial.
+- Al abrir el huevo, siempre nace Aerudramon.
+- Se conservan sus tres etapas: Aerudramon, Aerudramonix y Aerudramonex.
+- Los demás monstruos se retiraron del catálogo del juego.
+- Si había una partida guardada con otro monstruo, al cargarla se convierte a Aerudramon.
+
+Para actualizar GitHub:
+1. Descomprime este ZIP.
+2. Sube y reemplaza los archivos manteniendo la estructura de carpetas.
+3. Conserva las tres imágenes PNG de Aerudramon en la raíz del repositorio:
+   aerudramon-bebe.png, aerudramonix.png y aerudramonex.png.
+4. Si GitHub permite subir archivos por separado, reemplaza al menos game.js y data-dinocreeks.js.
+
+No se eliminaron los sistemas de comida, entrenamiento, minijuegos ni la interfaz.
